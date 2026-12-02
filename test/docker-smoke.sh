@@ -30,6 +30,7 @@ test -w /var/lib/zotonic/data
 ! command -v clamscan
 ffmpeg -version >/dev/null
 ffprobe -version >/dev/null
+exiftool -ver
 magick -version
 printf '%%!PS\n/Helvetica findfont 12 scalefont setfont 72 720 moveto (PDF smoke) show showpage\n' >/tmp/smoke.ps
 gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -sOutputFile=/tmp/smoke.pdf /tmp/smoke.ps
@@ -42,6 +43,14 @@ erl -noshell -pa _build/default/lib/*/ebin -eval '
     {ok, _} = z_exec:run_local(imagemagick_pdf,
         "magick /tmp/smoke.pdf[0] -thumbnail 90x90 /tmp/smoke.png",
         #{read => ["/tmp/smoke.pdf"], write => ["/tmp/smoke.png"]}),
+    {ok, Metadata} = z_exec:run_local(exiftool,
+        "exiftool -j -G1 -s -PDF:all -- /tmp/smoke.pdf",
+        #{read => ["/tmp/smoke.pdf"]}),
+    #{<<"pdf">> := #{<<"PageCount">> := <<"1">>}} = z_media_exiftool:decode(Metadata),
+    {ok, _} = z_exec:run_local(exiftool_strip,
+        "exiftool -config \"\" -q -all= --ICC_Profile:all --PNG-pHYs:all -o - -- /tmp/smoke.png > /tmp/stripped.png",
+        #{read => ["/tmp/smoke.png"], write => ["/tmp/stripped.png"]}),
+    ok = z_media_strip_check:verify("/tmp/smoke.png", "/tmp/stripped.png", <<"image/png">>),
     halt().'
 file /tmp/smoke.png | grep 'PNG image data'
 # The PDF exception must grant reading only.

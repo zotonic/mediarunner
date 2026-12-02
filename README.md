@@ -150,3 +150,39 @@ installing every output, the client sends idempotent `received` control, which
 releases pins and clears the manifest. Retention cleanup handles lost receipts.
 Deploy this runner retention behavior before depending on client status recovery.
 Remote cancellation is not yet exposed; abandoned attempts remain expiry-bounded.
+
+### Optional PDF metadata extraction
+
+Install ExifTool (`libimage-exiftool-perl` on Debian/Ubuntu, `exiftool` with
+Homebrew) to enable PDF document information and XMP extraction. The Docker image
+includes it. The authenticated capabilities endpoint advertises `exiftool.available`;
+the installed version is reported as `exiftool.version`. Clients skip runners
+without the availability capability, including older runners. Missing
+ExifTool does not prevent PDF uploads or previews. The dashboard and the client's
+media processing status show availability (refresh the page after installing).
+
+The `exiftool` sandbox profile permits ExifTool, Perl and its runtime libraries,
+uses probe resource limits, and caps command output at 1 MiB. Extraction disables
+ExifTool configuration loading and does not modify the PDF. Custom installations
+may need their Perl library directory added to `exec_sandbox_profiles.exiftool.read`.
+
+### Image metadata stripping
+
+Clients may send `exiftool_strip` jobs only to runners advertising
+`exiftool.strip_version = 1` and the requested MIME type in `exiftool.strip_formats`.
+JPEG, PNG and GIF are supported; PDF is not. Extraction support alone does not
+advertise stripping support. The dashboard and client status panel show the formats.
+
+The stripping profile shares ExifTool's executable/runtime grants, with image-sized
+output limits. Commands stream a new file to a pre-created sandbox output, keeping
+the input read-only. The client verifies the returned image before archival. Configure
+custom library/executable grants for `exiftool_strip` as well as `exiftool`. Homebrew's
+wrapper, libexec script and versioned Perl interpreter are granted individually.
+
+A site with required image stripping must not silently accept originals when this
+capability is unavailable. Upgrade both runner and client to use this feature.
+
+The capabilities endpoint also reports `ffmpeg.available` and, when available,
+`ffmpeg.version`. The client's Media processing panel shows FFmpeg availability
+and version alongside its audio/video conversion and preview capabilities.
+Older runners without this field are shown as “Not reported”, not “Unavailable”.

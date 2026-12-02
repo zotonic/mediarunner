@@ -21,7 +21,7 @@ FROM ubuntu:26.04 AS runtime
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 SHELL=/bin/sh
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates libseccomp2 libstdc++6 libssl3t64 libncurses6 libtinfo6 zlib1g \
-        imagemagick ghostscript ffmpeg file fonts-dejavu-core fonts-liberation \
+        imagemagick ghostscript ffmpeg file libimage-exiftool-perl fonts-dejavu-core fonts-liberation \
         inotify-tools openssl dumb-init \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 zotonic \

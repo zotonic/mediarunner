@@ -52,7 +52,8 @@ m_get([<<"capabilities">> | Rest], _Msg, Context) ->
     case authorize(Context) of
         ok ->
             Info = maps:with([available, tool, major, version], z_media_imagemagick:local()),
-            {ok, {#{imagemagick => Info}, Rest}};
+            {ok, {#{imagemagick => Info, exiftool => z_media_exiftool:local(),
+                ffmpeg => z_media_ffmpeg:local()}, Rest}};
         {error, _} = Error ->
             Error
     end;
