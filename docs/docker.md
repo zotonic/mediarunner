@@ -3,7 +3,7 @@
 Build a self-contained mediarunner image on the official minimal `ubuntu:26.04`
 base. Erlang/OTP 28.5.0.7 is built from source on Ubuntu in a separate stage;
 Ubuntu’s OTP 27 packages are not used. The build rejects OTP versions below 28.
-The runtime includes ImageMagick 7, Ghostscript, ffmpeg, fonts,
+The runtime includes ImageMagick 7, Ghostscript, ffmpeg, ExifTool, fonts,
 `file`, and the native sandbox helper. ClamAV and wkhtmltopdf are not installed.
 PostgreSQL runs separately.
 

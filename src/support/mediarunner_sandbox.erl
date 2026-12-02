@@ -65,4 +65,4 @@ status(Context) ->
         _ ->
             ?__("OS sandbox status has not been checked yet.", Context)
     end,
-    #{state => State, message => Message}.
+    #{state => State, message => Message, exiftool => z_media_exiftool:local()}.
