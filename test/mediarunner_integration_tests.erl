@@ -55,6 +55,7 @@ run() ->
     Settings = [
         {media_runner_hostname, <<"localhost:18443">>},
         {media_runner_oauth2_key, Token},
+        {media_runner_result_method, auto},
         {media_runner_wait_timeout, 10},
         {media_runner_local_fallback, false}
     ],
@@ -77,9 +78,13 @@ run() ->
         ?assertEqual(
             Callback, z_dispatcher:url_for(media_runner_callback, [{absolute_url, true}], Context)
         ),
+        %% Without a site callback, automatic result delivery uses polling.
+        ?assertEqual({ok, <<"no-site">>}, z_exec:run(file, <<"printf no-site">>, #{})),
+        application:set_env(zotonic, media_runner_result_method, callback),
         ?assertEqual(
             {error, media_runner_configuration}, z_exec:run(file, <<"printf no-site">>, #{})
         ),
+        application:set_env(zotonic, media_runner_result_method, auto),
         ?assertEqual({error, {http_status, 403}}, z_media_runner_protocol:post(z_media_runner_protocol:control_url(Url, <<"submit">>), <<"invalid-token">>, #{})),
         ?assertEqual({error, {http_status, 403}}, z_media_runner_protocol:post(z_media_runner_protocol:control_url(Url, <<"submit">>), ReadOnly, #{})),
         ?assertEqual(ok, z_media_runner_protocol:post(z_media_runner_protocol:control_url(Url, <<"submit">>), Token, #{})),

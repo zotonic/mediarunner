@@ -48,7 +48,7 @@ erl -noshell -pa _build/default/lib/*/ebin -eval '
         #{read => ["/tmp/smoke.pdf"]}),
     #{<<"pdf">> := #{<<"PageCount">> := <<"1">>}} = z_media_exiftool:decode(Metadata),
     {ok, _} = z_exec:run_local(exiftool_strip,
-        "exiftool -config \"\" -q -all= --ICC_Profile:all -o - -- /tmp/smoke.png > /tmp/stripped.png",
+        "exiftool -config \"\" -q -all= --ICC_Profile:all --PNG-pHYs:all -o - -- /tmp/smoke.png > /tmp/stripped.png",
         #{read => ["/tmp/smoke.png"], write => ["/tmp/stripped.png"]}),
     ok = z_media_strip_check:verify("/tmp/smoke.png", "/tmp/stripped.png", <<"image/png">>),
     halt().'
