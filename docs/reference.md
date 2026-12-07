@@ -401,7 +401,8 @@ OAuth keys or callback credentials.
 
 ## Verification
 
-`z_media_runner_tests` covers protocol boundaries, path rewriting, callback
+The media runner suites live in this repository's `test/` directory and run in
+its CI via `test/ci.sh`. `z_media_runner_tests` covers protocol boundaries, path rewriting, callback
 ownership and output validation. Set `ZOTONIC_SANDBOX_TESTS=1` to include a real
 sandboxed image roundtrip. `mediarunner_tests` covers request validation and capacity
 calculations. Compile the project and run both modules with EUnit.

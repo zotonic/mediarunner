@@ -69,8 +69,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential libseccomp-dev sudo openssl \
+            build-essential libseccomp-dev sudo openssl curl ca-certificates \
             imagemagick ghostscript ffmpeg file libimage-exiftool-perl
+
+      - name: Install pinned Xberg CLI
+        working-directory: zotonic
+        run: sudo sh docker/install-xberg.sh
 
       - name: Build Zotonic and mediarunner
         working-directory: zotonic
@@ -83,7 +87,7 @@ jobs:
           # Keep tests unprivileged without switching to a user that cannot
           # traverse the runner's workspace or temporary installation paths.
           test "$(id -u)" -ne 0
-          env SHELL=/bin/sh ZOTONIC_DBHOST=localhost ZOTONIC_SANDBOX_TESTS=1 ZOTONIC_EXIFTOOL_TESTS=1 \
+          env SHELL=/bin/sh ZOTONIC_DBHOST=localhost ZOTONIC_SANDBOX_TESTS=1 ZOTONIC_EXIFTOOL_TESTS=1 ZOTONIC_XBERG_TESTS=1 \
             bash apps_user/mediarunner/test/ci.sh
 
   docker:

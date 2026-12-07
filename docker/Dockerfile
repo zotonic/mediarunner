@@ -46,6 +46,7 @@ RUN git init . \
     && git fetch --depth 1 origin "${ZOTONIC_REF}" \
     && git checkout --detach FETCH_HEAD \
     && test -f apps/zotonic_core/src/media/z_media_runner.erl
+RUN sh docker/install-xberg.sh /opt/xberg
 COPY . apps_user/mediarunner/
 RUN make \
     && make -C apps/zotonic_core/c_src \
@@ -53,6 +54,8 @@ RUN make \
     && rm -rf .git _build/default/lib/*/.git
 
 FROM runtime
+COPY --from=build /opt/xberg /opt/xberg
+ENV PATH="/opt/xberg/bin:${PATH}"
 COPY --from=build --chown=zotonic:zotonic /opt/zotonic /opt/zotonic
 ENV ZOTONIC_CONFIG_DIR=/etc/zotonic \
     ZOTONIC_DATA_DIR=/var/lib/zotonic/data \

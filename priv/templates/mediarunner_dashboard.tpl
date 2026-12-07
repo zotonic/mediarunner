@@ -43,6 +43,7 @@
             {% if sandbox %}
                 <p>{_ Metadata stripping _}: {% if sandbox.exiftool.strip_formats %}JPEG, PNG, GIF{% else %}{_ Unavailable _}{% endif %}. {_ PDF stripping is not supported. _}</p>
                 <p>ExifTool: {% if sandbox.exiftool.available %}{_ Available for PDF metadata extraction _}{% else %}{_ Unavailable; PDF metadata extraction is skipped _}{% endif %}</p>
+                <p>Xberg: {% if sandbox.xberg.available %}{_ Available for PDF and Office text extraction _} ({{ sandbox.xberg.version|escape }}){% else %}{_ Unavailable; PDF and Office text extraction cannot run _}{% endif %}</p>
                 <p id="mr-sandbox" class="mr-alert mr-sandbox" role="status" aria-live="polite" data-state="{{ sandbox.state|escape }}"{% if sandbox.state == 'unsupported' or sandbox.state == 'error' %} hidden{% endif %}>{{ sandbox.message|escape }}</p>
             {% endif %}
         {% endwith %}

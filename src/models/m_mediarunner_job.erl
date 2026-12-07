@@ -53,7 +53,7 @@ m_get([<<"capabilities">> | Rest], _Msg, Context) ->
         ok ->
             Info = maps:with([available, tool, major, version], z_media_imagemagick:local()),
             {ok, {#{imagemagick => Info, exiftool => z_media_exiftool:local(),
-                ffmpeg => z_media_ffmpeg:local()}, Rest}};
+                xberg => z_media_xberg:local(), ffmpeg => z_media_ffmpeg:local()}, Rest}};
         {error, _} = Error ->
             Error
     end;
