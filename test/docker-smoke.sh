@@ -31,6 +31,7 @@ test -w /var/lib/zotonic/data
 ffmpeg -version >/dev/null
 ffprobe -version >/dev/null
 exiftool -ver
+xberg --version
 magick -version
 printf '%%!PS\n/Helvetica findfont 12 scalefont setfont 72 720 moveto (PDF smoke) show showpage\n' >/tmp/smoke.ps
 gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -sOutputFile=/tmp/smoke.pdf /tmp/smoke.ps
@@ -40,6 +41,10 @@ erl -noshell -pa _build/default/lib/*/ebin -eval '
     true = list_to_integer(Release) >= 28,
     {ok, _} = application:ensure_all_started(erlexec),
     {ok, _} = z_exec:sandbox_status(),
+    {ok, Text} = z_exec:run_local(xberg,
+        "xberg extract --no-config-discovery --ocr false --no-cache true --extract-images false --quality false --max-threads 2 --content-format plain --format text /tmp/smoke.pdf",
+        #{read => ["/tmp/smoke.pdf"]}),
+    true = binary:match(Text, <<"PDF smoke">>) =/= nomatch,
     {ok, _} = z_exec:run_local(imagemagick_pdf,
         "magick /tmp/smoke.pdf[0] -thumbnail 90x90 /tmp/smoke.png",
         #{read => ["/tmp/smoke.pdf"], write => ["/tmp/smoke.png"]}),

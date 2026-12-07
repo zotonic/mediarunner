@@ -298,7 +298,7 @@ result_key(Job, Context) ->
     ),
     Tools = [
         {N, tool_stamp(N)}
-     || N <- ["file", "magick", "convert", "identify", "ffmpeg", "ffprobe", "exiftool", "perl"]
+     || N <- ["file", "magick", "convert", "identify", "ffmpeg", "ffprobe", "exiftool", "perl", "xberg"]
     ],
     hash(
         term_to_binary(

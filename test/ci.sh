@@ -42,10 +42,11 @@ openssl x509 -req -days 1 -in "$ci_dir/tls/server.csr" \
 erl -noshell -pa _build/default/lib/*/ebin _build/default/checkouts/*/ebin -eval '
     Out = filename:join(os:getenv("MEDIARUNNER_CI_DIR"), "ebin"),
     Files = filelib:wildcard("apps_user/mediarunner/test/*.erl") ++
-        ["apps/zotonic_core/test/z_media_runner_tests.erl", "apps/zotonic_core/test/z_media_imagemagick_tests.erl",
-         "apps/zotonic_core/test/z_media_exiftool_tests.erl", "apps/zotonic_core/test/z_media_strip_check_tests.erl"],
+        ["apps/zotonic_core/test/z_media_imagemagick_tests.erl",
+         "apps/zotonic_core/test/z_media_exiftool_tests.erl", "apps/zotonic_core/test/z_media_strip_check_tests.erl",
+         "apps/zotonic_core/test/z_media_xberg_tests.erl", "apps/zotonic_mod_media_text/test/media_text_tests.erl"],
     case lists:all(fun(File) ->
-        case compile:file(File, [{outdir, Out}, report]) of
+        case compile:file(File, [{outdir, Out}, debug_info, report]) of
             {ok, _} -> true;
             _ -> false
         end
@@ -54,7 +55,7 @@ erl -noshell -pa _build/default/lib/*/ebin _build/default/checkouts/*/ebin -eval
 erl -noshell -pa _build/default/lib/*/ebin _build/default/checkouts/*/ebin "$ci_dir/ebin" -eval '
     {ok, _} = application:ensure_all_started(gproc),
     case eunit:test([mediarunner_tests, z_media_runner_tests, z_media_imagemagick_tests,
-                     z_media_exiftool_tests, z_media_strip_check_tests], [verbose]) of
+                     z_media_exiftool_tests, z_media_strip_check_tests, z_media_xberg_tests, media_text_tests], [verbose]) of
         ok -> halt(0);
         _ -> halt(1)
     end.'

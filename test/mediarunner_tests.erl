@@ -147,3 +147,16 @@ long_poll_status_test() ->
         erase(poll_status_called),
         meck:unload([z_db, m_site])
     end.
+
+xberg_capability_test() ->
+    Context = z_acl:sudo(#context{site = zotonic_site_testsandbox}),
+    Modules = [z_media_imagemagick, z_media_exiftool, z_media_ffmpeg, z_media_xberg],
+    [meck:new(M, [passthrough]) || M <- Modules],
+    try
+        [meck:expect(M, local, fun() -> #{available => false} end) || M <- Modules],
+        meck:expect(z_media_xberg, local, fun() ->
+            #{available => true, text_version => 1, version => <<"1.5.4">>}
+        end),
+        ?assertMatch({ok, {#{xberg := #{available := true, text_version := 1}}, []}},
+            m_mediarunner_job:m_get([<<"capabilities">>], undefined, Context))
+    after meck:unload(Modules) end.
