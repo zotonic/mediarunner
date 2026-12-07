@@ -160,3 +160,17 @@ xberg_capability_test() ->
         ?assertMatch({ok, {#{xberg := #{available := true, text_version := 1}}, []}},
             m_mediarunner_job:m_get([<<"capabilities">>], undefined, Context))
     after meck:unload(Modules) end.
+
+
+xberg_dashboard_status_test() ->
+    Modules = [m_site, z_media_exiftool, z_media_xberg],
+    [meck:new(M, [passthrough]) || M <- Modules],
+    try
+        meck:expect(m_site, get, fun(mediarunner_sandbox_status, _) -> available end),
+        meck:expect(z_media_exiftool, local, fun() -> #{available => false} end),
+        meck:expect(z_media_xberg, local, fun() ->
+            #{available => true, text_version => 1, version => <<"1.5.4">>}
+        end),
+        ?assertMatch(#{xberg := #{available := true, version := <<"1.5.4">>}},
+            mediarunner_sandbox:status(#context{}))
+    after meck:unload(Modules) end.
