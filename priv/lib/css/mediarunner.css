@@ -60,12 +60,12 @@ body.mediarunner { background: #f4f6f8; color: #20333c; font-family: system-ui, 
 
 /* Compact tool inventory; keep the isolation failure alarm prominent above it. */
 .mr-tools { margin-bottom: 22px; background: #fff; border: 1px solid #dce3e7; border-radius: 9px; overflow: hidden; }
-.mr-tools-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mr-tools-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mr-tool { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; min-width: 0; }
 .mr-tool + .mr-tool { border-left: 1px solid #e7ecee; }
 .mr-tool-info { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; min-width: 0; }
 .mr-tool-info strong { font-size: 13px; }
-.mr-tool-version { color: #65757e; font-size: 11px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mr-tool-version { color: #65757e; font-size: 11px; font-variant-numeric: tabular-nums; max-width: 16ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mr-tool-purpose { flex-basis: 100%; color: #596c76; font-size: 12px; margin-top: 2px; }
 .mr-tool-state { flex-shrink: 0; padding: 3px 7px; border-radius: 4px; font-size: 11px; background: #fff0e8; color: #903b1d; }
 .mr-tool-state[data-available="true"] { background: #e4f3ed; color: #23634f; }
@@ -75,6 +75,11 @@ body.mediarunner { background: #f4f6f8; color: #20333c; font-family: system-ui, 
 .mr-tools-footer strong { font-weight: 600; }
 .mr-tools-note { white-space: nowrap; }
 .mr-tool-isolation[data-state="available"] { color: #23634f; }
+@media (max-width: 1100px) {
+    .mr-tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mr-tool:nth-child(odd) { border-left: 0; }
+    .mr-tool:nth-child(n+3) { border-top: 1px solid #e7ecee; }
+}
 @media (max-width: 580px) {
     .mr-tools-list { grid-template-columns: 1fr; }
     .mr-tool + .mr-tool { border-left: 0; border-top: 1px solid #e7ecee; }

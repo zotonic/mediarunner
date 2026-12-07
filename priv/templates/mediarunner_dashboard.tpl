@@ -43,6 +43,8 @@
             {% if sandbox %}
                 <section class="mr-tools" aria-label="{_ Processing tools _}">
                     <div class="mr-tools-list">
+                        {% include "_mediarunner_tool_status.tpl" name="ImageMagick" tool=sandbox.imagemagick description=_"Image conversion and previews" %}
+                        {% include "_mediarunner_tool_status.tpl" name="FFmpeg" tool=sandbox.ffmpeg description=_"Audio and video processing" %}
                         {% include "_mediarunner_tool_status.tpl" name="ExifTool" tool=sandbox.exiftool description=_"PDF metadata" %}
                         {% include "_mediarunner_tool_status.tpl" name="Xberg" tool=sandbox.xberg description=_"PDF and Office text" %}
                     </div>

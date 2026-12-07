@@ -162,8 +162,8 @@ xberg_capability_test() ->
     after meck:unload(Modules) end.
 
 
-xberg_dashboard_status_test() ->
-    Modules = [m_site, z_media_exiftool, z_media_xberg],
+tools_dashboard_status_test() ->
+    Modules = [m_site, z_media_exiftool, z_media_xberg, z_media_imagemagick, z_media_ffmpeg],
     [meck:new(M, [passthrough]) || M <- Modules],
     try
         meck:expect(m_site, get, fun(mediarunner_sandbox_status, _) -> available end),
@@ -171,6 +171,16 @@ xberg_dashboard_status_test() ->
         meck:expect(z_media_xberg, local, fun() ->
             #{available => true, text_version => 1, version => <<"1.5.4">>}
         end),
-        ?assertMatch(#{xberg := #{available := true, version := <<"1.5.4">>}},
-            mediarunner_sandbox:status(#context{}))
+        meck:expect(z_media_imagemagick, local, fun() ->
+            #{available => true, version => <<"7.1.2">>, cmd => "magick"}
+        end),
+        meck:expect(z_media_ffmpeg, local, fun() -> #{available => false} end),
+        Status = mediarunner_sandbox:status(#context{}),
+        ?assertMatch(#{
+            imagemagick := #{available := true, version := <<"7.1.2">>},
+            ffmpeg := #{available := false},
+            exiftool := #{available := false},
+            xberg := #{available := true, version := <<"1.5.4">>}
+        }, Status),
+        ?assertNot(maps:is_key(cmd, maps:get(imagemagick, Status)))
     after meck:unload(Modules) end.

@@ -65,5 +65,8 @@ status(Context) ->
         _ ->
             ?__("OS sandbox status has not been checked yet.", Context)
     end,
-    #{state => State, message => Message, exiftool => z_media_exiftool:local(),
+    #{state => State, message => Message,
+        imagemagick => maps:with([available, version], z_media_imagemagick:local()),
+        ffmpeg => z_media_ffmpeg:local(),
+        exiftool => z_media_exiftool:local(),
         xberg => z_media_xberg:local()}.
