@@ -41,10 +41,16 @@
     {% if m.acl.user %}
         {% with m.mediarunner.sandbox as sandbox %}
             {% if sandbox %}
-                <p>{_ Metadata stripping _}: {% if sandbox.exiftool.strip_formats %}JPEG, PNG, GIF{% else %}{_ Unavailable _}{% endif %}. {_ PDF stripping is not supported. _}</p>
-                <p>ExifTool: {% if sandbox.exiftool.available %}{_ Available for PDF metadata extraction _}{% else %}{_ Unavailable; PDF metadata extraction is skipped _}{% endif %}</p>
-                <p>Xberg: {% if sandbox.xberg.available %}{_ Available for PDF and Office text extraction _} ({{ sandbox.xberg.version|escape }}){% else %}{_ Unavailable; PDF and Office text extraction cannot run _}{% endif %}</p>
-                <p id="mr-sandbox" class="mr-alert mr-sandbox" role="status" aria-live="polite" data-state="{{ sandbox.state|escape }}"{% if sandbox.state == 'unsupported' or sandbox.state == 'error' %} hidden{% endif %}>{{ sandbox.message|escape }}</p>
+                <section class="mr-tools" aria-label="{_ Processing tools _}">
+                    <div class="mr-tools-list">
+                        {% include "_mediarunner_tool_status.tpl" name="ExifTool" tool=sandbox.exiftool description=_"PDF metadata" %}
+                        {% include "_mediarunner_tool_status.tpl" name="Xberg" tool=sandbox.xberg description=_"PDF and Office text" %}
+                    </div>
+                    <div class="mr-tools-footer">
+                        <p>{_ Image metadata stripping _}: <strong>{% if sandbox.exiftool.strip_formats %}JPEG, PNG, GIF{% else %}{_ Unavailable _}{% endif %}</strong> <span class="mr-tools-note">· {_ No PDF stripping _}</span></p>
+                        <p id="mr-sandbox" class="mr-tool-isolation" role="status" aria-live="polite" data-state="{{ sandbox.state|escape }}"{% if sandbox.state == 'unsupported' or sandbox.state == 'error' %} hidden{% endif %}>{{ sandbox.message|escape }}</p>
+                    </div>
+                </section>
             {% endif %}
         {% endwith %}
     {% endif %}

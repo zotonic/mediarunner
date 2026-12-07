@@ -58,6 +58,28 @@ body.mediarunner { background: #f4f6f8; color: #20333c; font-family: system-ui, 
 .mr-sandbox[data-state="available"] { background: #edf7f1; color: #245b3c; border-color: #b5d8c1; }
 .mr-sandbox[data-state="error"] { background: #fff0ee; color: #8a2920; border-color: #e4b2ac; }
 
+/* Compact tool inventory; keep the isolation failure alarm prominent above it. */
+.mr-tools { margin-bottom: 22px; background: #fff; border: 1px solid #dce3e7; border-radius: 9px; overflow: hidden; }
+.mr-tools-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mr-tool { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; min-width: 0; }
+.mr-tool + .mr-tool { border-left: 1px solid #e7ecee; }
+.mr-tool-info { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; min-width: 0; }
+.mr-tool-info strong { font-size: 13px; }
+.mr-tool-version { color: #65757e; font-size: 11px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mr-tool-purpose { flex-basis: 100%; color: #596c76; font-size: 12px; margin-top: 2px; }
+.mr-tool-state { flex-shrink: 0; padding: 3px 7px; border-radius: 4px; font-size: 11px; background: #fff0e8; color: #903b1d; }
+.mr-tool-state[data-available="true"] { background: #e4f3ed; color: #23634f; }
+.mr-tool-state > span { margin-right: 3px; }
+.mr-tools-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 18px; padding: 9px 18px; border-top: 1px solid #e7ecee; background: #f9fbfc; }
+.mr-tools-footer p { margin: 0; color: #596c76; font-size: 11px; line-height: 1.5; }
+.mr-tools-footer strong { font-weight: 600; }
+.mr-tools-note { white-space: nowrap; }
+.mr-tool-isolation[data-state="available"] { color: #23634f; }
+@media (max-width: 580px) {
+    .mr-tools-list { grid-template-columns: 1fr; }
+    .mr-tool + .mr-tool { border-left: 0; border-top: 1px solid #e7ecee; }
+}
+
 /* Keep the isolation alarm above the queue overview and visible without scrolling. */
 .mr-isolation-alarm {
     display: flex; align-items: flex-start; gap: 18px; margin: 0 0 28px; padding: 24px;
